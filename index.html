@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אופתלמו־וט · סימולטור הבדיקה האופתלמולוגית הווטרינרית</title>
+<meta name="description" content="קורס וסימולטור אינטראקטיבי לבדיקה האופתלמולוגית בכלב ובחתול — לסטודנטים ולווטרינרים מתחילים">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&family=Assistant:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0e14; --bg2:#0f1620; --panel:#131c28; --panel2:#1a2636;
+  --line:#243345; --line2:#2f4258;
+  --ink:#e9f0f7; --ink2:#aebccc; --ink3:#6f8298;
+  --teal:#19c2b8; --teal2:#0d8f88; --blue:#3a8 effff;
+  --accent:#2dd4bf; --accent2:#0ea5a4;
+  --gold:#f5c451; --red:#ff5d6c; --green:#39d98a; --amber:#ffb454; --violet:#a78bfa;
+  --radius:16px; --shadow:0 12px 40px rgba(0,0,0,.45);
+  --maxw:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Heebo','Assistant',system-ui,sans-serif;
+  background:radial-gradient(1200px 700px at 80% -10%,#16283a 0%,transparent 55%),
+             radial-gradient(900px 600px at 0% 100%,#10211f 0%,transparent 50%),
+             var(--bg);
+  color:var(--ink); line-height:1.65; overflow-x:hidden;
+}
+a{color:var(--accent);text-decoration:none}
+::selection{background:var(--teal);color:#021}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+
+/* ---------- Header ---------- */
+header.top{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:linear-gradient(180deg,rgba(10,14,20,.92),rgba(10,14,20,.72));
+  border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;gap:18px;height:64px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:1.18rem;letter-spacing:-.5px;cursor:pointer}
+.brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 35%,#5ff0e4,#0ea5a4 60%,#065f5b);box-shadow:0 0 18px rgba(45,212,191,.5)}
+.brand .logo svg{width:22px;height:22px}
+.brand small{display:block;font-weight:400;font-size:.62rem;color:var(--ink3);letter-spacing:1px;margin-top:-3px}
+.menu{display:flex;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.menu button{
+  background:transparent;border:1px solid transparent;color:var(--ink2);
+  font-family:inherit;font-size:.92rem;font-weight:500;padding:8px 13px;border-radius:10px;cursor:pointer;
+  transition:.18s;white-space:nowrap}
+.menu button:hover{color:var(--ink);background:var(--panel)}
+.menu button.active{color:#04201e;background:linear-gradient(135deg,var(--accent),var(--accent2));font-weight:700}
+.burger{display:none;margin-inline-start:auto;background:var(--panel);border:1px solid var(--line);color:var(--ink);
+  width:42px;height:42px;border-radius:10px;font-size:1.3rem;cursor:pointer}
+
+/* ---------- Views ---------- */
+.view{display:none;animation:fade .4s ease}
+.view.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{padding:30px 0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.5px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.82rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;padding:64px 0 30px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:3.1rem;font-weight:900;background:linear-gradient(120deg,#fff 30%,#7ff0e6 75%,#2dd4bf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{color:var(--ink2);font-size:1.18rem;margin:18px 0 26px;max-width:560px}
+.hero-cta{display:flex;gap:13px;flex-wrap:wrap}
+.btn{font-family:inherit;font-weight:700;font-size:1rem;padding:13px 24px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:.2s;display:inline-flex;align-items:center;gap:9px}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#04201e;box-shadow:0 8px 26px rgba(45,212,191,.35)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 12px 32px rgba(45,212,191,.5)}
+.btn.ghost{background:var(--panel);border-color:var(--line2);color:var(--ink)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-visual{position:relative;height:380px;border-radius:24px;overflow:hidden;border:1px solid var(--line2);background:#000;box-shadow:var(--shadow)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;opacity:.92}
+.hero-visual .scan{position:absolute;inset:0;background:linear-gradient(0deg,transparent,rgba(45,212,191,.12));mix-blend-mode:screen}
+.hero-stats{display:flex;gap:26px;margin-top:30px;flex-wrap:wrap}
+.hero-stats div{display:flex;flex-direction:column}
+.hero-stats b{font-size:1.7rem;color:var(--accent);font-weight:900}
+.hero-stats span{font-size:.85rem;color:var(--ink3)}
+
+/* ---------- Cards ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:26px}
+.card{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:22px;transition:.22s;cursor:pointer;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;margin-bottom:14px;background:var(--panel2);border:1px solid var(--line2)}
+.card h3{font-size:1.18rem;margin-bottom:7px}
+.card p{color:var(--ink2);font-size:.93rem}
+.card .go{color:var(--accent);font-weight:700;font-size:.88rem;margin-top:12px;display:inline-block}
+
+/* ---------- Section title ---------- */
+.sec-head{margin-bottom:8px}
+.sec-head h2{font-size:2rem;font-weight:900}
+.sec-head p{color:var(--ink2);margin-top:6px;max-width:680px}
+
+/* ---------- Learn layout ---------- */
+.learn-layout{display:grid;grid-template-columns:262px 1fr;gap:26px;align-items:start}
+.toc{position:sticky;top:80px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;max-height:calc(100vh - 100px);overflow:auto}
+.toc h4{font-size:.72rem;color:var(--ink3);letter-spacing:1.5px;text-transform:uppercase;padding:10px 12px 6px}
+.toc a{display:block;padding:9px 12px;border-radius:9px;color:var(--ink2);font-size:.92rem;cursor:pointer;transition:.15s;border-right:3px solid transparent}
+.toc a:hover{background:var(--panel2);color:var(--ink)}
+.toc a.active{background:var(--panel2);color:var(--accent);border-right-color:var(--accent);font-weight:700}
+.toc .grp{margin-top:6px}
+.lesson{background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:30px 34px;min-height:60vh}
+.lesson h2{font-size:1.85rem;color:#fff;margin-bottom:4px}
+.lesson .tag{display:inline-block;font-size:.72rem;font-weight:700;color:var(--accent);background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.3);padding:3px 11px;border-radius:20px;margin-bottom:16px}
+.lesson h3{font-size:1.25rem;color:var(--gold);margin:24px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.lesson h4{font-size:1.05rem;color:var(--teal);margin:18px 0 6px}
+.lesson p{color:var(--ink2);margin:8px 0}
+.lesson ul,.lesson ol{margin:8px 26px 8px 0;color:var(--ink2)}
+.lesson li{margin:5px 0}
+.lesson b,.lesson strong{color:var(--ink)}
+.lesson .en{direction:ltr;display:inline-block;font-family:'Assistant',sans-serif;color:#9fd}
+.callout{border-radius:12px;padding:14px 18px;margin:16px 0;border-inline-start:4px solid;background:var(--panel2)}
+.callout.key{border-color:var(--gold);background:rgba(245,196,81,.07)}
+.callout.warn{border-color:var(--red);background:rgba(255,93,108,.08)}
+.callout.tip{border-color:var(--teal);background:rgba(25,194,184,.07)}
+.callout .ct{font-weight:800;font-size:.86rem;margin-bottom:4px;display:flex;align-items:center;gap:7px}
+.callout.key .ct{color:var(--gold)} .callout.warn .ct{color:var(--red)} .callout.tip .ct{color:var(--teal)}
+.lesson table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem}
+.lesson th,.lesson td{border:1px solid var(--line2);padding:9px 12px;text-align:right}
+.lesson th{background:var(--panel2);color:var(--ink);font-weight:700}
+.lesson td{color:var(--ink2)}
+.lesson tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+.figure{margin:18px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line2);background:#000}
+.figure img{width:100%;display:block}
+.figure figcaption{padding:9px 14px;font-size:.83rem;color:var(--ink3);background:var(--panel2)}
+.lesson-nav{display:flex;justify-content:space-between;margin-top:30px;gap:12px}
+.lesson-nav button{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:11px 18px;border-radius:11px;cursor:pointer;font-family:inherit;font-weight:600;transition:.18s}
+.lesson-nav button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.lesson-nav button:disabled{opacity:.35;cursor:default}
+
+/* ---------- Generic panels ---------- */
+.panel{background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:700}
+.pill.g{background:rgba(57,217,138,.15);color:var(--green)} .pill.r{background:rgba(255,93,108,.15);color:var(--red)}
+.pill.a{background:rgba(255,180,84,.15);color:var(--amber)} .pill.b{background:rgba(58,160,255,.15);color:#7fb8ff}
+
+/* ---------- 3D Eye ---------- */
+#eyeCanvasWrap{position:relative;height:540px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line2);background:radial-gradient(circle at 50% 40%,#0c1824,#05080d)}
+#eyeCanvas{width:100%;height:100%;display:block}
+.eye-controls{position:absolute;top:14px;inset-inline-start:14px;display:flex;flex-direction:column;gap:8px;max-width:210px}
+.eye-controls .ttl{font-size:.72rem;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px}
+.eye-controls button{background:rgba(19,28,40,.85);border:1px solid var(--line2);color:var(--ink2);padding:8px 12px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:.85rem;text-align:right;transition:.15s;backdrop-filter:blur(6px)}
+.eye-controls button:hover{border-color:var(--accent);color:var(--ink)}
+.eye-controls button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#042;border-color:transparent;font-weight:700}
+.eye-info{position:absolute;bottom:14px;inset-inline-end:14px;inset-inline-start:14px;background:rgba(10,14,20,.86);border:1px solid var(--line2);border-radius:12px;padding:14px 18px;backdrop-filter:blur(8px);max-width:380px;margin-inline-start:auto}
+.eye-info h4{color:var(--accent);font-size:1.05rem;margin-bottom:4px}
+.eye-info p{color:var(--ink2);font-size:.9rem}
+.eye-hint{position:absolute;top:14px;inset-inline-end:14px;font-size:.78rem;color:var(--ink3);background:rgba(10,14,20,.7);padding:6px 12px;border-radius:8px}
+
+/* ---------- Exam room ---------- */
+.exam-stage{display:grid;grid-template-columns:300px 1fr;gap:22px;align-items:start}
+.instruments{display:flex;flex-direction:column;gap:10px}
+.instrument{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 15px;cursor:pointer;transition:.18s}
+.instrument:hover{border-color:var(--accent);transform:translateX(-3px)}
+.instrument.active{border-color:var(--accent);background:var(--panel2);box-shadow:0 0 0 1px var(--accent) inset}
+.instrument .ic{font-size:1.7rem;width:40px;text-align:center}
+.instrument b{display:block;font-size:1rem} .instrument span{font-size:.8rem;color:var(--ink3)}
+.exam-screen{background:radial-gradient(circle at 50% 35%,#10202c,#070b11);border:1px solid var(--line2);border-radius:var(--radius);padding:0;min-height:520px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.exam-eye{flex:1;display:grid;place-items:center;position:relative;padding:30px}
+.exam-eye .eyeball{width:230px;height:230px;border-radius:50%;position:relative;background:radial-gradient(circle at 50% 45%,#fff 60%,#f0eee8 78%,#d9d4cc 92%,#b7b0a4);box-shadow:0 14px 50px rgba(0,0,0,.6),inset 0 -10px 30px rgba(0,0,0,.15);transition:.4s}
+.exam-eye .iris{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 50% 50%,#5a3d1f 0%,#7a5128 35%,#3a2713 75%,#241608);transition:.5s;box-shadow:inset 0 0 22px rgba(0,0,0,.6)}
+.exam-eye .pupil{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:#040405;transition:width .6s ease,height .6s ease;box-shadow:0 0 14px rgba(0,0,0,.8)}
+.exam-eye .glint{position:absolute;top:38%;left:42%;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle,#fff,transparent 70%);opacity:.85}
+.exam-overlay{position:absolute;inset:0;pointer-events:none;transition:.4s}
+.exam-toolbar{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line2);background:rgba(10,14,20,.6);flex-wrap:wrap;align-items:center}
+.exam-readout{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0 0;min-height:54px}
+.exam-readout .val{font-size:1.5rem;font-weight:900;color:var(--accent)}
+.patient-bar{display:flex;gap:10px;align-items:center;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;margin-bottom:16px;flex-wrap:wrap}
+.patient-bar select{background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:8px 12px;border-radius:9px;font-family:inherit;font-size:.9rem}
+
+/* ---------- Cases ---------- */
+.case-card{background:linear-gradient(160deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.22s}
+.case-card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:var(--shadow)}
+.case-card .ph{height:150px;background:#000;position:relative;overflow:hidden}
+.case-card .ph img{width:100%;height:100%;object-fit:cover}
+.case-card .bd{padding:18px}
+.case-card h3{font-size:1.15rem;margin-bottom:5px}
+.case-card p{color:var(--ink2);font-size:.9rem}
+.case-card .meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.case-runner{background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.cr-step{animation:fade .35s}
+.choice{display:block;width:100%;text-align:right;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:14px 18px;border-radius:12px;margin:9px 0;cursor:pointer;font-family:inherit;font-size:.98rem;transition:.16s}
+.choice:hover{border-color:var(--accent);transform:translateX(-3px)}
+.choice.correct{border-color:var(--green);background:rgba(57,217,138,.12)}
+.choice.wrong{border-color:var(--red);background:rgba(255,93,108,.12)}
+.choice.dim{opacity:.5}
+.fb{border-radius:12px;padding:14px 18px;margin:14px 0;animation:fade .3s}
+.fb.ok{background:rgba(57,217,138,.1);border:1px solid var(--green)}
+.fb.no{background:rgba(255,93,108,.1);border:1px solid var(--red)}
+.progress-dots{display:flex;gap:6px;margin-bottom:18px}
+.progress-dots span{height:6px;flex:1;border-radius:4px;background:var(--line2)}
+.progress-dots span.done{background:var(--accent)}
+.progress-dots span.cur{background:var(--gold)}
+
+/* ---------- Reflex trainer ---------- */
+.reflex-stage{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+.reflex-eyes{display:flex;gap:30px;justify-content:center;padding:30px;background:radial-gradient(circle at 50% 40%,#0e1d28,#06090e);border:1px solid var(--line2);border-radius:var(--radius);position:relative;min-height:300px;align-items:center;transition:background .5s}
+.reflex-eyes.dark{background:#02040a}
+.r-eye{text-align:center}
+.r-eye .lbl{font-size:.8rem;color:var(--ink3);margin-bottom:10px}
+.r-eyeball{width:140px;height:140px;border-radius:50%;background:radial-gradient(circle at 45% 42%,#fff 62%,#ece8e0 80%,#cfc8bc);position:relative;box-shadow:0 10px 34px rgba(0,0,0,.5)}
+.r-iris{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#6b4824,#2e1d0c)}
+.r-pupil{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:50%;background:#000;transition:.5s}
+.r-lid{position:absolute;top:0;left:0;right:0;height:0;background:linear-gradient(#3a2a22,#241712);border-radius:50% 50% 0 0;transition:height .15s;z-index:3}
+.beam{position:absolute;width:8px;height:120px;background:linear-gradient(#fff,rgba(255,255,150,.1));border-radius:4px;opacity:0;transition:.2s;pointer-events:none;filter:blur(1px);box-shadow:0 0 20px #ffd}
+.reflex-panel button{width:100%;margin:7px 0}
+.result-tag{font-weight:800;padding:6px 14px;border-radius:8px;font-size:.85rem;display:inline-block;margin-top:8px}
+
+/* ---------- Quiz ---------- */
+.quiz-card{background:linear-gradient(170deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:28px;max-width:760px;margin:0 auto}
+.quiz-q{font-size:1.3rem;font-weight:700;color:#fff;margin-bottom:18px}
+.quiz-bar{height:8px;background:var(--line2);border-radius:6px;overflow:hidden;margin-bottom:22px}
+.quiz-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--gold));transition:.4s}
+.score-ring{width:160px;height:160px;margin:10px auto;position:relative}
+.score-ring svg{transform:rotate(-90deg)}
+.score-ring .num{position:absolute;inset:0;display:grid;place-items:center;font-size:2.4rem;font-weight:900;color:var(--accent)}
+
+/* ---------- Footer ---------- */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0;color:var(--ink3);font-size:.86rem;text-align:center}
+footer b{color:var(--ink2)}
+
+/* ---------- Responsive ---------- */
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr}.hero h1{font-size:2.3rem}
+  .learn-layout{grid-template-columns:1fr}.toc{position:relative;top:0;max-height:none}
+  .exam-stage,.reflex-stage,.grid2,.grid3{grid-template-columns:1fr}
+  .menu{display:none;position:absolute;top:64px;inset-inline-end:10px;flex-direction:column;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:8px;box-shadow:var(--shadow);min-width:200px}
+  .menu.open{display:flex} .burger{display:block}
+}
+.spin{width:34px;height:34px;border:3px solid var(--line2);border-top-color:var(--accent);border-radius:50%;animation:rot 1s linear infinite;margin:30px auto}
+@keyframes rot{to{transform:rotate(360deg)}}
+.imgfallback{display:flex;align-items:center;justify-content:center;height:100%;color:var(--ink3);font-size:2.5rem;background:linear-gradient(135deg,#13202e,#0a1119)}
+</style>
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap nav">
+   <div class="brand" onclick="go('home')">
+     <div class="logo"><svg viewBox="0 0 24 24" fill="none"><path d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7z" stroke="#042" stroke-width="2"/><circle cx="12" cy="12" r="3.2" fill="#042"/></svg></div>
+     <div>אופתלמו־וט<small>הבדיקה האופתלמולוגית הווטרינרית</small></div>
+   </div>
+   <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+   <nav class="menu" id="menu">
+     <button data-v="home" class="active" onclick="go('home')">בית</button>
+     <button data-v="learn" onclick="go('learn')">לימוד</button>
+     <button data-v="eye3d" onclick="go('eye3d')">מודל עין 3D</button>
+     <button data-v="exam" onclick="go('exam')">חדר בדיקה</button>
+     <button data-v="cases" onclick="go('cases')">מטופלים</button>
+     <button data-v="reflex" onclick="go('reflex')">רפלקסים</button>
+     <button data-v="quiz" onclick="go('quiz')">מבחן</button>
+   </nav>
+ </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ HOME ============ -->
+<div class="view active" id="view-home">
+ <section class="hero">
+   <div class="hero-grid">
+     <div>
+       <div class="eyebrow">קורס + סימולטור אינטראקטיבי · כלב וחתול</div>
+       <h1>לשלוט בבדיקה האופתלמולוגית — צעד אחר צעד</h1>
+       <p class="lead">מהאנמנזה ועד קרקעית העין: רצף הבדיקה, הרפלקסים הנוירו־אופתלמיים, מבחני האבחון והמכשור — בסביבה אינטראקטיבית עם מודל עין תלת־ממדי, חדר בדיקה וירטואלי ומטופלים אמיתיים לתרגול.</p>
+       <div class="hero-cta">
+         <button class="btn primary" onclick="go('exam')">▶ כניסה לחדר הבדיקה</button>
+         <button class="btn ghost" onclick="go('learn')">לתוכנית הלימוד</button>
+       </div>
+       <div class="hero-stats">
+         <div><b>7</b><span>מבחני בדיקה</span></div>
+         <div><b>18</b><span>פרקי לימוד</span></div>
+         <div><b>5</b><span>מטופלים וירטואליים</span></div>
+         <div><b>3D</b><span>מודל עין אינטראקטיבי</span></div>
+       </div>
+     </div>
+     <div class="hero-visual">
+       <img id="heroImg" src="images/hero_exam.jpg" alt="בדיקת עיניים בכלב" onerror="this.style.display='none'">
+       <div class="scan"></div>
+     </div>
+   </div>
+ </section>
+
+ <section>
+   <div class="sec-head"><h2>מה תמצאו כאן</h2><p>שישה מודולים שמובילים אתכם משליטה תיאורטית ועד ביצוע בדיקה מלאה ואבחון.</p></div>
+   <div class="cards">
+     <div class="card" onclick="go('learn')"><div class="ic">📚</div><h3>תוכנית לימוד</h3><p>18 פרקים מובנים סביב רצף הבדיקה — אנמנזה, ראייה, רפלקסים, STT, פלורסין, טונומטריה, קרקעית, ומחלות מפתח.</p><span class="go">התחל ללמוד →</span></div>
+     <div class="card" onclick="go('eye3d')"><div class="ic">👁️</div><h3>מודל עין 3D</h3><p>סובבו את גלגל העין, קלפו שכבות, ולחצו על מבנים אנטומיים כדי לראות מה כל מבחן בודק.</p><span class="go">חקור את העין →</span></div>
+     <div class="card" onclick="go('exam')"><div class="ic">🔬</div><h3>חדר בדיקה וירטואלי</h3><p>בחרו מכשיר — פנס, Schirmer, פלורסין, טונומטר, אופתלמוסקופ — ובצעו את המבחן על מטופל וירטואלי.</p><span class="go">היכנס לחדר →</span></div>
+     <div class="card" onclick="go('cases')"><div class="ic">🐾</div><h3>מטופלים וירטואליים</h3><p>מקרה אמיתי מגיע למרפאה — הריצו את הבדיקה בעצמכם, פרשו ממצאים והגיעו לאבחנה עם ניקוד.</p><span class="go">קבל מטופל →</span></div>
+     <div class="card" onclick="go('reflex')"><div class="ic">⚡</div><h3>מאמן רפלקסים</h3><p>מנאס, PLR ישיר ועקיף, dazzle — והבנת 4 הקטגוריות של עיוורון לפי PLR × בדיקת קרקעית.</p><span class="go">תרגל רפלקסים →</span></div>
+     <div class="card" onclick="go('quiz')"><div class="ic">🎯</div><h3>מבחן עצמי</h3><p>שאלות רב־ברירה עם משוב מיידי וניקוד — לבדוק שאתם מוכנים למרפאה ולמבחן.</p><span class="go">למבחן →</span></div>
+   </div>
+ </section>
+
+ <section>
+   <div class="panel" style="background:linear-gradient(135deg,#10202c,#0c161f);border-color:var(--line2)">
+     <div class="grid2" style="align-items:center">
+       <div>
+         <div class="eyebrow">כלל הזהב</div>
+         <h2 style="font-size:1.7rem">סדר הבדיקה הוא הכל</h2>
+         <p style="color:var(--ink2);margin-top:10px">מבצעים את המבחנים <b>מהפחות פולשני למתערב</b>: קודם הערכת ראייה ורפלקסים, אחר כך <b class="en">STT</b> (לפני נוגעים בעין), ורק אז <b class="en">Fluorescein</b>. טונומטריה לפני הרחבת אישונים. כל שיבוש בסדר עלול לזייף את התוצאות.</p>
+       </div>
+       <div>
+         <ol style="margin:0 22px;color:var(--ink2);line-height:2.1">
+           <li>אנמנזה + בדיקה גופנית כללית</li>
+           <li>הערכת ראייה (מנאס, מבוך, צמר גפן)</li>
+           <li>רפלקסים: PLR ישיר/עקיף, dazzle, palpebral</li>
+           <li><b class="en">STT</b> — לפני כל טיפת/מגע בעין</li>
+           <li>בדיקה במנורת סדק / זכוכית מגדלת</li>
+           <li><b class="en">Tonometry</b> — מדידת לחץ תוך־עיני</li>
+           <li><b class="en">Fluorescein</b> — צביעת כיבים + Jones</li>
+           <li>הרחבת אישונים → אופתלמוסקופיה</li>
+         </ol>
+       </div>
+     </div>
+   </div>
+ </section>
+</div>
+
+<!-- ============ LEARN ============ -->
+<div class="view" id="view-learn">
+ <section>
+   <div class="sec-head" style="margin-bottom:18px"><h2>תוכנית הלימוד</h2><p>מבוסס על חוברת הקורס של פרופ' רון עופרי (ביה"ס לרפואה וטרינרית, האוניברסיטה העברית) — מאורגן סביב הבדיקה הקלינית.</p></div>
+   <div class="learn-layout">
+     <aside class="toc" id="toc"></aside>
+     <article class="lesson" id="lesson"><div class="spin"></div></article>
+   </div>
+ </section>
+</div>
+
+<!-- ============ 3D EYE ============ -->
+<div class="view" id="view-eye3d">
+ <section>
+   <div class="sec-head"><h2>מודל עין תלת־ממדי</h2><p>גררו לסיבוב · גלגלת לזום · לחצו על מבנה כדי ללמוד מה הוא ומה בודק אותו.</p></div>
+   <div id="eyeCanvasWrap">
+     <canvas id="eyeCanvas"></canvas>
+     <div class="eye-controls">
+       <div class="ttl">תצוגה</div>
+       <button id="btnRotate" class="on" onclick="toggleRotate()">⟳ סיבוב אוטומטי</button>
+       <button id="btnCut" onclick="toggleCut()">✂ חתך רוחב</button>
+       <div class="ttl" style="margin-top:6px">מבנים</div>
+       <button onclick="focusPart('cornea')">קרנית</button>
+       <button onclick="focusPart('iris')">קשתית + אישון</button>
+       <button onclick="focusPart('lens')">עדשה</button>
+       <button onclick="focusPart('retina')">רשתית + קרקעית</button>
+       <button onclick="focusPart('optic')">עצב הראייה</button>
+     </div>
+     <div class="eye-hint">🖱️ גרור לסיבוב</div>
+     <div class="eye-info" id="eyeInfo">
+       <h4>גלגל העין</h4>
+       <p>לחצו על מבנה במודל או בכפתורים כדי להציג מידע קליני ואת המבחן הבודק אותו.</p>
+     </div>
+   </div>
+ </section>
+</div>
+
+<!-- ============ EXAM ROOM ============ -->
+<div class="view" id="view-exam">
+ <section>
+   <div class="sec-head"><h2>חדר הבדיקה הווירטואלי</h2><p>בחרו מטופל, בחרו מכשיר, ובצעו את הבדיקה. שימו לב לרצף הנכון — המערכת תעיר אם דילגתם.</p></div>
+   <div class="patient-bar">
+     <span style="color:var(--ink3)">מטופל וירטואלי:</span>
+     <select id="examPatient" onchange="loadExamPatient()"></select>
+     <span id="examPatientDesc" style="color:var(--ink2);font-size:.9rem"></span>
+   </div>
+   <div class="exam-stage">
+     <div class="instruments" id="instruments"></div>
+     <div>
+       <div class="exam-screen">
+         <div class="exam-eye" id="examEye">
+           <div class="eyeball" id="exEyeball">
+             <div class="exam-overlay" id="exOverlay"></div>
+             <div class="iris" id="exIris"><div class="pupil" id="exPupil"></div></div>
+             <div class="glint"></div>
+           </div>
+         </div>
+         <div class="exam-toolbar" id="examToolbar">
+           <span style="color:var(--ink3);font-size:.88rem">בחרו מכשיר מימין כדי להתחיל בדיקה.</span>
+         </div>
+       </div>
+       <div class="exam-readout" id="examReadout"><span style="color:var(--ink3)">תוצאות הבדיקה יופיעו כאן.</span></div>
+     </div>
+   </div>
+ </section>
+</div>
+
+<!-- ============ CASES ============ -->
+<div class="view" id="view-cases">
+ <section>
+   <div class="sec-head"><h2>מטופלים וירטואליים</h2><p>כל מקרה מציג מטופל אמיתי. הריצו את הבדיקה צעד אחר צעד, פרשו את הממצאים והגיעו לאבחנה.</p></div>
+   <div class="cards" id="caseList"></div>
+   <div id="caseRunner" style="display:none"></div>
+ </section>
+</div>
+
+<!-- ============ REFLEX ============ -->
+<div class="view" id="view-reflex">
+ <section>
+   <div class="sec-head"><h2>מאמן הרפלקסים הנוירו־אופתלמיים</h2><p>הפעילו גירוי על עין אחת וצפו בתגובה בשתי העיניים. הבינו מה כל רפלקס בודק — ומה זה אומר כשהוא נעדר.</p></div>
+   <div class="reflex-stage">
+     <div class="reflex-eyes" id="reflexEyes">
+       <div class="r-eye"><div class="lbl">עין ימין (OD)</div>
+         <div class="r-eyeball"><div class="r-lid" id="lidR"></div><div class="r-iris"><div class="r-pupil" id="pupR"></div></div><div class="beam" id="beamR"></div></div>
+       </div>
+       <div class="r-eye"><div class="lbl">עין שמאל (OS)</div>
+         <div class="r-eyeball"><div class="r-lid" id="lidL"></div><div class="r-iris"><div class="r-pupil" id="pupL"></div></div><div class="beam" id="beamL"></div></div>
+       </div>
+     </div>
+     <div class="reflex-panel panel">
+       <h3 style="color:var(--gold);font-size:1.05rem;margin-bottom:6px">גירויים</h3>
+       <button class="btn ghost" onclick="doReflex('menaceR')">✋ מנאס — עין ימין</button>
+       <button class="btn ghost" onclick="doReflex('lightR')">🔦 אור — עין ימין</button>
+       <button class="btn ghost" onclick="doReflex('lightL')">🔦 אור — עין שמאל</button>
+       <button class="btn ghost" onclick="toggleRoomLight()">🌑 <span id="lightLbl">החשך חדר</span></button>
+       <hr style="border-color:var(--line);margin:14px 0">
+       <h3 style="color:var(--gold);font-size:1.05rem;margin-bottom:6px">תרחיש</h3>
+       <select id="reflexScenario" onchange="setReflexScenario()" style="width:100%;background:var(--panel2);border:1px solid var(--line2);color:var(--ink);padding:10px;border-radius:9px;font-family:inherit"></select>
+       <div id="reflexResult" style="margin-top:12px;color:var(--ink2);font-size:.92rem"></div>
+     </div>
+   </div>
+   <div class="panel" style="margin-top:22px">
+     <h3 style="color:var(--gold);margin-bottom:10px">4 קטגוריות העיוורון — לוקליזציה לפי <span class="en">PLR</span> × בדיקת קרקעית</h3>
+     <table class="lesson" style="margin:0"><thead><tr><th>בדיקת עיניים</th><th><span class="en">PLR</span></th><th>לוקליזציה</th><th>דוגמאות</th></tr></thead><tbody id="blindTable"></tbody></table>
+   </div>
+ </section>
+</div>
+
+<!-- ============ QUIZ ============ -->
+<div class="view" id="view-quiz">
+ <section>
+   <div class="sec-head"><h2>מבחן עצמי</h2><p>בחרו תשובה — תקבלו משוב מיידי והסבר. בסוף יופיע הציון.</p></div>
+   <div class="quiz-card" id="quizCard"></div>
+ </section>
+</div>
+
+</main>
+
+<footer class="wrap">
+  <p><b>אופתלמו־וט</b> · סימולטור הדרכה לבדיקה האופתלמולוגית הווטרינרית · כלב וחתול</p>
+  <p style="margin-top:6px">מבוסס על חוברת הקורס של פרופ' רון עופרי, ביה"ס לרפואה וטרינרית ע"ש קורט, האוניברסיטה העברית · לשימוש חינוכי בלבד</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
